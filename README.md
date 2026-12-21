@@ -29,10 +29,10 @@ The manifest supplies a Deployment and ClusterIP Service at `tplink-switch:9100/
 
 The GitHub Actions workflow runs the fixture-based tests before building and publishing AMD64 and ARM64 images to GitHub Container Registry. Push a tag (for example, `v0.1.0` or `20261221`) or publish a GitHub Release to trigger the workflow. The image receives the Git tag (normalized if it contains characters incompatible with Docker tags) and `latest`.
 
-Once the first image is published, the versioned image can be pulled with:
+The latest published image can be pulled with:
 
 ```sh
-docker pull ghcr.io/windoc/tl-sg2226pe_monitor:v0.1.0
+docker pull ghcr.io/windoc/tl-sg2226pe_monitor:latest
 ```
 
 The package's visibility may need to be set to Public in GitHub Packages before anonymous pulls work. The workflow authenticates using GitHub's built-in `GITHUB_TOKEN` and requires no switch credentials.
