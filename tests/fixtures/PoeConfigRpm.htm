@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Synthetic fixture: example power readings and port states only. -->
+<script>
+var poe_port_num = 24;
+var poeFanVersion = 1;
+var poeVersion = 2;
+var selState = new Array(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
+var globalConfig = {
+system_power_limit:3750,
+system_power_limit_min:10,
+system_power_limit_max:3750,
+system_power_consumption:220,
+system_power_remain:3530
+};
+var portConfig ={
+state:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+fastpoe:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+pptlpoe:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+priority:[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],
+powerlimit:[300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300],
+power:[35,0,0,0,0,0,41,0,0,60,0,0,0,0,0,84,0,0,0,0,0,0,0,0],
+current:[66,0,0,0,0,0,77,0,0,113,0,0,0,0,0,158,0,0,0,0,0,0,0,0],
+voltage:[531,0,0,0,0,0,532,0,0,533,0,0,0,0,0,531,0,0,0,0,0,0,0,0],
+pdclass:[154,0,0,0,0,0,154,0,0,300,0,0,0,0,0,300,0,0,0,0,0,0,0,0],
+powerstatus:[2,0,0,0,0,0,2,0,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0]
+};
+var tip = "";
+</script>

@@ -1,0 +1,26 @@
+services:
+  tplink-switch:
+    build: .
+    image: tplink-switch-converter:0.1.0
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SWITCH_URL: ${SWITCH_URL:?Set SWITCH_URL in .env or the environment}
+      SNMP_COMMUNITY: ${SNMP_COMMUNITY:?Set SNMP_COMMUNITY in .env or the environment}
+      HTTP_PORT: 9100
+      SNMP_PORT: 161
+    ports:
+      - "${HTTP_PUBLISH_PORT:-9100}:9100/tcp"
+      - "${SNMP_PUBLISH_HOST:-0.0.0.0}:${SNMP_PUBLISH_PORT:-1161}:161/udp"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE

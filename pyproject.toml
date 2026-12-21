@@ -1,0 +1,23 @@
+[project]
+name = "tplink-switch-converter"
+version = "0.1.0"
+description = "TL-SG2226PE web monitoring to Prometheus and SNMPv2c"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "json5>=0.10,<1",
+    "prometheus-client>=0.21,<1",
+    "pysnmp>=7.1,<8",
+    "python-dotenv>=1.0,<2",
+    "requests>=2.32,<3",
+]
+
+[project.scripts]
+tplink-switch-converter = "tplink_converter.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
