@@ -25,6 +25,18 @@ kubectl apply -f k8s/deployment.yaml
 
 The manifest supplies a Deployment and ClusterIP Service at `tplink-switch:9100/tcp` and `tplink-switch:161/udp` within the namespace. Change the service exposure to a reachable UDP endpoint, such as a LoadBalancer where available, when LibreNMS is outside the cluster. Kubernetes uses a single replica and a Recreate update strategy to avoid overlapping collectors. The readiness probe keeps the HTTP metrics endpoint routable during switch outages; `/readyz` independently reflects device availability.
 
+### Release images
+
+The GitHub Actions workflow runs the fixture-based tests before building and publishing AMD64 and ARM64 images to GitHub Container Registry. Push a version tag (for example, `v0.1.0`) or publish a GitHub Release for a `v`-prefixed tag to trigger the workflow. The image receives the exact Git tag and `latest`.
+
+Once the first image is published, the versioned image can be pulled with:
+
+```sh
+docker pull ghcr.io/windoc/tl-sg2226pe_monitor:v0.1.0
+```
+
+The package's visibility may need to be set to Public in GitHub Packages before anonymous pulls work. The workflow authenticates using GitHub's built-in `GITHUB_TOKEN` and requires no switch credentials.
+
 ### Local Python
 
 Python 3.13 and uv are recommended. Dependencies are locked in `uv.lock`.
@@ -131,4 +143,8 @@ Synthetic HTML fixtures are in `tests/fixtures`. Run regression tests with:
 uv run python -m unittest discover -s tests -v
 ```
 
-The agreed design and project constraints are recorded in [AGENTS.md](AGENTS.md).
+The project constraints are recorded in [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT License](LICENSE).
