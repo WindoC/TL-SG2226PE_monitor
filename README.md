@@ -27,7 +27,7 @@ The manifest supplies a Deployment and ClusterIP Service at `tplink-switch:9100/
 
 ### Release images
 
-The GitHub Actions workflow runs the fixture-based tests before building and publishing AMD64 and ARM64 images to GitHub Container Registry. Push a version tag (for example, `v0.1.0`) or publish a GitHub Release for a `v`-prefixed tag to trigger the workflow. The image receives the exact Git tag and `latest`.
+The GitHub Actions workflow runs the fixture-based tests before building and publishing AMD64 and ARM64 images to GitHub Container Registry. Push a tag (for example, `v0.1.0` or `20261221`) or publish a GitHub Release to trigger the workflow. The image receives the Git tag (normalized if it contains characters incompatible with Docker tags) and `latest`.
 
 Once the first image is published, the versioned image can be pulled with:
 

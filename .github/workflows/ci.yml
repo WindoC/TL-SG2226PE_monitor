@@ -3,7 +3,7 @@ name: CI and container release
 on:
   push:
     tags:
-      - 'v*'
+      - '**'
   release:
     types: [published]
 
@@ -19,7 +19,6 @@ env:
 
 jobs:
   test:
-    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
