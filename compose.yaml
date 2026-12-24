@@ -1,7 +1,7 @@
 services:
   tplink-switch:
     build: .
-    image: tplink-switch-converter:0.1.0
+    image: ghcr.io/windoc/tp-link_tl-sg2226pe_monitor:latest
     restart: unless-stopped
     env_file:
       - .env

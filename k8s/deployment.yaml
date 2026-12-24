@@ -26,8 +26,8 @@ spec:
             value: "161"
       containers:
         - name: converter
-          image: tplink-switch-converter:0.1.0
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/windoc/tp-link_tl-sg2226pe_monitor:latest
+          imagePullPolicy: Always
           env:
             - name: POLL_INTERVAL_SECONDS
               value: "300"

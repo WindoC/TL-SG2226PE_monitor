@@ -9,14 +9,17 @@ Copy [.env.example](.env.example) to `.env` and set your actual switch URL, user
 ### Docker Compose
 
 ```sh
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
+
+To build the image from the checked-out source, use `docker compose up -d --build`.
 
 The default endpoints on the Docker host are `http://HOST:9100/metrics` and `HOST:1161/udp`. The SNMP agent listens on UDP 161 inside the container. Set `SNMP_PUBLISH_HOST` to a dedicated host IP and `SNMP_PUBLISH_PORT=161` if UDP 161 is free on that address. Windows SNMP Service normally occupies UDP 161 on all local addresses. Set `HTTP_PUBLISH_PORT` if the HTTP port is already in use. To monitor another switch, run a separate container with its own configuration and a distinct SNMP endpoint.
 
 ### Kubernetes
 
-Build and push the image to a registry your cluster can access. Replace the image field in `k8s/deployment.yaml` with that image. Create a Secret containing at least `SWITCH_URL`, `USERNAME`, `PASSWORD`, and `SNMP_COMMUNITY` using your credential file:
+The deployment uses the published GHCR image. Create a Secret containing at least `SWITCH_URL`, `USERNAME`, `PASSWORD`, and `SNMP_COMMUNITY` using your credential file:
 
 ```sh
 kubectl create secret generic tplink-switch-credentials --from-env-file=.env
@@ -32,7 +35,7 @@ The GitHub Actions workflow runs the fixture-based tests before building and pub
 The latest published image can be pulled with:
 
 ```sh
-docker pull ghcr.io/windoc/tl-sg2226pe_monitor:latest
+docker pull ghcr.io/windoc/tp-link_tl-sg2226pe_monitor:latest
 ```
 
 The package's visibility may need to be set to Public in GitHub Packages before anonymous pulls work. The workflow authenticates using GitHub's built-in `GITHUB_TOKEN` and requires no switch credentials.
